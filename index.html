@@ -51,19 +51,33 @@
     <div id="gust-banner" class="gust-banner hidden">CROSSWIND GUST</div>
 
     <!-- Start Overlay -->
-    <div id="overlay-start" class="overlay">
-      <div class="panel">
-        <div class="badge">FIELD SURVEY INSTRUMENT</div>
-        <h1 class="title">MONSOON<br /><span>INCLINOMETER</span></h1>
+    <div id="overlay-start" class="overlay menu-overlay">
+      <div class="menu-ambient" aria-hidden="true">
+        <div class="menu-ring menu-ring-outer"></div>
+        <div class="menu-ring menu-ring-inner"></div>
+        <div class="menu-mist mist-1"></div>
+        <div class="menu-mist mist-2"></div>
+      </div>
+      <div class="panel menu-panel">
+        <div class="badge menu-badge">
+          <span class="status-dot"></span>
+          STATION ACTIVE · MONSOON WATCH
+        </div>
+        <h1 class="title menu-title">
+          MONSOON<br /><span>INCLINOMETER</span>
+        </h1>
         <p class="subtitle">
-          Counteract shifting monsoon gusts and slope tremors to hold the brass inclinometer inside the amber calibration arc.
+          Hold the brass plumb needle inside the golden calibration arc as crosswind gusts and squalls sweep the valley.
         </p>
         <div class="controls-hint">
           <span><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> Tilt</span>
           <span>Drag / Hold Sides</span>
           <span><kbd>M</kbd> Audio</span>
         </div>
-        <button id="btn-start" class="primary-btn" type="button">BEGIN SURVEY</button>
+        <button id="btn-start" class="primary-btn start-btn" type="button">
+          <span class="btn-text">START GAME</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
         <div id="start-best" class="best-line">BEST: 0</div>
       </div>
     </div>

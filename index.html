@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>MONSOON INCLINOMETER</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Minimal Active HUD -->
+    <div id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-group">
+        <div class="hud-stat">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">SQUALL</span>
+          <span id="hud-level" class="hud-value">1</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">MULT</span>
+          <span id="hud-mult" class="hud-value accent">x1</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-bar-label">
+          <span>STABILITY</span>
+          <span id="hud-stability-text">100%</span>
+        </div>
+        <div class="hud-bar-track">
+          <div id="hud-stability-fill" class="hud-bar-fill stability"></div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <button id="btn-mute" class="icon-btn" type="button" title="Toggle Audio (M)" aria-label="Toggle Audio">
+          <span id="mute-icon">♪</span>
+        </button>
+        <button id="btn-pause" class="icon-btn" type="button" title="Pause (P)" aria-label="Pause Game">
+          ❚❚
+        </button>
+      </div>
+    </div>
+
+    <!-- Gust / Event Banner -->
+    <div id="gust-banner" class="gust-banner hidden">CROSSWIND GUST</div>
+
+    <!-- Start Overlay -->
+    <div id="overlay-start" class="overlay">
+      <div class="panel">
+        <div class="badge">FIELD SURVEY INSTRUMENT</div>
+        <h1 class="title">MONSOON<br /><span>INCLINOMETER</span></h1>
+        <p class="subtitle">
+          Counteract shifting monsoon gusts and slope tremors to hold the brass inclinometer inside the amber calibration arc.
+        </p>
+        <div class="controls-hint">
+          <span><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> Tilt</span>
+          <span>Drag / Hold Sides</span>
+          <span><kbd>M</kbd> Audio</span>
+        </div>
+        <button id="btn-start" class="primary-btn" type="button">BEGIN SURVEY</button>
+        <div id="start-best" class="best-line">BEST: 0</div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="overlay-pause" class="overlay hidden">
+      <div class="panel compact">
+        <h2 class="title-sm">PAUSED</h2>
+        <p class="subtitle">The monsoon holds its breath.</p>
+        <div class="btn-row">
+          <button id="btn-resume" class="primary-btn" type="button">RESUME</button>
+          <button id="btn-restart-pause" class="secondary-btn" type="button">RESTART</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="overlay-gameover" class="overlay hidden">
+      <div class="panel">
+        <div class="badge danger">TRIPOD LOST</div>
+        <h2 class="title-sm">SURVEY ABORTED</h2>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-k">SCORE</span>
+            <span id="go-score" class="stat-v">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-k">BEST</span>
+            <span id="go-best" class="stat-v accent">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-k">SQUALL</span>
+            <span id="go-level" class="stat-v">1</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-k">LOCK TIME</span>
+            <span id="go-time" class="stat-v">0.0s</span>
+          </div>
+        </div>
+        <button id="btn-restart" class="primary-btn" type="button">REDEPLOY</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
